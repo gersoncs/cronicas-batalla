@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Proyección - Crónicas</title>
+    <style>
+        :root {
+            --bg-base: #020617;
+            --bg-panel: rgba(15, 23, 42, 0.7);
+            --bg-input: #0f172a;
+            --border-muted: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --color-gold: #fbbf24;
+            --color-red: #ef4444;
+            --font-sans: system-ui, -apple-system, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            min-height: 100vh; 
+            background: var(--bg-base);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .game-wrapper {
+            width: 100%;
+            max-width: 1400px;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            text-align: center;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .reinos-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            width: 100%;
+        }
+
+        .reino-card {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--border-muted);
+            border-radius: 16px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            opacity: 0.4;
+            transition: all 0.3s ease;
+        }
+
+        .reino-card.active {
+            opacity: 1;
+            transform: scale(1.05);
+            border-color: var(--color-gold);
+            background: var(--bg-input);
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.15);
+        }
+
+        .reino-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .active .reino-name { color: var(--color-gold); }
+
+        .reino-score {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: white;
+            line-height: 1;
+        }
+
+        .card-gold {
+            border: 2px solid var(--color-gold);
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 24px;
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5rem 4rem;
+            text-align: center;
+            position: relative;
+            margin-top: 2rem;
+        }
+
+        .question-text {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.3;
+            color: var(--text-main);
+        }
+
+        .timer-badge {
+            position: absolute;
+            top: -3.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 7rem;
+            height: 7rem;
+            background: var(--color-gold);
+            color: black;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            border: 12px solid var(--bg-base);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .option-btn {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border-muted);
+            border-radius: 20px;
+            padding: 2.5rem;
+            display: flex;
+            align-items: center;
+            text-align: left;
+        }
+
+        .option-letter {
+            width: 4rem;
+            height: 4rem;
+            flex-shrink: 0;
+            background: var(--bg-base);
+            border: 1px solid var(--border-muted);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--color-gold);
+            margin-right: 2rem;
+        }
+
+        .option-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-wrapper">
+        <p class="subtitle">Jugadores en batalla</p>
+        
+        <div class="reinos-grid">
+            <div id="pill-david" class="reino-card">
+                <div class="reino-name">David</div>
+                <div class="reino-score" id="pts-david">0</div>
+            </div>
+            <div id="pill-salomon" class="reino-card">
+                <div class="reino-name">Salomon</div>
+                <div class="reino-score" id="pts-salomon">0</div>
+            </div>
+            <div id="pill-josafat" class="reino-card">
+                <div class="reino-name">Josafat</div>
+                <div class="reino-score" id="pts-josafat">0</div>
+            </div>
+            <div id="pill-asa" class="reino-card">
+                <div class="reino-name">Asa</div>
+                <div class="reino-score" id="pts-asa">0</div>
+            </div>
+        </div>
+
+        <div class="card-gold">
+            <div id="reloj-tiempo" class="timer-badge">--</div>
+            <p id="texto-pregunta" class="question-text">Esperando inicio de ronda...</p>
+        </div>
+
+        <div id="contenedor-opciones" class="options-grid"></div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDU3Dv_rGA6g9dPXJ3o2t94oYEm3gBKqRE",
+            authDomain: "kwizz-gcs17.firebaseapp.com",
+            databaseURL: "https://kwizz-gcs17-default-rtdb.firebaseio.com",
+            projectId: "kwizz-gcs17",
+            storageBucket: "kwizz-gcs17.firebasestorage.app",
+            messagingSenderId: "721332063633",
+            appId: "1:721332063633:web:dbf521a0b1b381d95d9e30"
+        };
+
+        const db = getDatabase(initializeApp(firebaseConfig));
+        const salaRef = ref(db, 'sesiones_en_vivo/sala_1234');
+        const progresoRef = ref(db, 'progreso_diario');
+        const nombres = ['david', 'salomon', 'josafat', 'asa'];
+
+        function obtenerFechaActual() {
+            const d = new Date();
+            const anio = d.getFullYear();
+            const mes = String(d.getMonth() + 1).padStart(2, '0');
+            const dia = String(d.getDate()).padStart(2, '0');
+            return `${anio}-${mes}-${dia}`;
+        }
+
+        onValue(salaRef, (snapshot) => {
+            const data = snapshot.val();
+            if (!data) return;
+            
+            nombres.forEach(nombre => {
+                const pill = document.getElementById(`pill-${nombre}`);
+                if (data.participantes?.[nombre]?.conectado) {
+                    pill.classList.add('active');
+                } else {
+                    pill.classList.remove('active');
+                }
+            });
+
+            const tiempo = data.tiempo_restante !== undefined ? data.tiempo_restante : '--';
+            const reloj = document.getElementById('reloj-tiempo');
+            reloj.textContent = tiempo;
+            
+            if (tiempo <= 5 && data.estado === "activa") {
+                reloj.style.background = "var(--color-red)";
+                reloj.style.color = "white";
+            } else {
+                reloj.style.background = "var(--color-gold)";
+                reloj.style.color = "black";
+            }
+
+            if (data.estado === "finalizada") reloj.textContent = "⏱️";
+
+            const preguntaRef = ref(db, `banco_preguntas/set_semana_1/pregunta_${data.pregunta_actual}`);
+            onValue(preguntaRef, (pSnap) => {
+                const p = pSnap.val();
+                const grid = document.getElementById('contenedor-opciones');
+                const textoPregunta = document.getElementById('texto-pregunta');
+                
+                if (p) {
+                    if (data.estado === "esperando") {
+                        textoPregunta.textContent = "Atentos... La pregunta aparecerá en breve.";
+                        grid.innerHTML = '';
+                    } else {
+                        textoPregunta.textContent = p.texto;
+                        grid.innerHTML = '';
+                        
+                        for (const [letra, texto] of Object.entries(p.opciones)) {
+                            const div = document.createElement('div');
+                            div.className = 'option-btn';
+                            div.innerHTML = `<span class="option-letter">${letra}</span> <span class="option-text">${texto}</span>`;
+                            grid.appendChild(div);
+                        }
+                    }
+                }
+            });
+        });
+
+        onValue(progresoRef, (snapshot) => {
+            const progresoData = snapshot.val();
+            const fechaActual = obtenerFechaActual();
+            
+            nombres.forEach(nombre => {
+                const puntosElement = document.getElementById(`pts-${nombre}`);
+                const totalPuntos = progresoData?.[nombre]?.[fechaActual]?.puntaje_obtenido || 0;
+                puntosElement.textContent = totalPuntos;
+            });
+        });
+    </script>
+</body>
+</html>

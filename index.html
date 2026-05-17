@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de jugador</title>
+    <style>
+        body { 
+            background: #020617; 
+            color: #f8fafc; 
+            font-family: system-ui, -apple-system, sans-serif; 
+            text-align: center; 
+            margin: 0; 
+            padding: 20px; 
+        }
+        .tarjeta { 
+            background: rgba(15, 23, 42, 0.7); 
+            border: 1px solid #1e293b; 
+            max-width: 400px; 
+            margin: 20px auto; 
+            padding: 30px; 
+            border-radius: 24px; 
+        }
+        h1 { color: #fbbf24; margin-top: 0; }
+        .grid-seleccion, .grid-botones { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 15px; 
+            margin-top: 20px; 
+        }
+        button { 
+            padding: 20px; 
+            font-size: 1.2rem; 
+            font-weight: bold; 
+            border: none; 
+            border-radius: 15px; 
+            cursor: pointer; 
+            transition: all 0.2s; 
+        }
+        .btn-rol { 
+            background: transparent; 
+            border: 2px solid #fbbf24; 
+            color: #fbbf24; 
+        }
+        .btn-rol:disabled { 
+            border-color: #475569; 
+            color: #475569; 
+            cursor: not-allowed; 
+        }
+        .btn-respuesta { color: #FFFFFF; opacity: 0.4; }
+        .btn-respuesta:disabled { cursor: not-allowed; opacity: 0.2; }
+        
+        #btn-a { background-color: #ef4444; }
+        #btn-b { background-color: #3b82f6; }
+        #btn-c { background-color: #f59e0b; }
+        #btn-d { background-color: #10b981; }
+        
+        #seccion-juego { display: none; }
+        .estado-turno { 
+            margin-top: 20px; 
+            padding: 15px; 
+            background: #0f172a; 
+            border: 1px solid #1e293b;
+            color: white; 
+            border-radius: 10px; 
+            font-weight: bold; 
+        }
+        .reloj-jugador { 
+            font-size: 2.5rem; 
+            font-weight: 900; 
+            color: #fbbf24; 
+            margin-bottom: 10px; 
+        }
+        .btn-salir { 
+            background-color: #334155; 
+            color: white; 
+            padding: 15px; 
+            width: 100%; 
+            margin-top: 20px; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tarjeta" id="seccion-rol">
+        <h1>Elige tu perfil</h1>
+        <p style="color: #94a3b8;">Selecciona tu nombre para ingresar a la batalla.</p>
+        <div class="grid-seleccion">
+            <button class="btn-rol" id="rol-david" data-rol="david">David</button>
+            <button class="btn-rol" id="rol-salomon" data-rol="salomon">Salomon</button>
+            <button class="btn-rol" id="rol-josafat" data-rol="josafat">Josafat</button>
+            <button class="btn-rol" id="rol-asa" data-rol="asa">Asa</button>
+        </div>
+    </div>
+
+    <div class="tarjeta" id="seccion-juego">
+        <h1 id="titulo-rol">Jugador</h1>
+        <div class="reloj-jugador" id="tiempo-jugador">--</div>
+        <div class="estado-turno" id="indicador-estado">Conectando...</div>
+        <div class="grid-botones">
+            <button class="btn-respuesta" id="btn-a" data-opcion="A" disabled>A</button>
+            <button class="btn-respuesta" id="btn-b" data-opcion="B" disabled>B</button>
+            <button class="btn-respuesta" id="btn-c" data-opcion="C" disabled>C</button>
+            <button class="btn-respuesta" id="btn-d" data-opcion="D" disabled>D</button>
+        </div>
+        <button class="btn-salir" id="btn-cambiar-perfil">Abandonar partida</button>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

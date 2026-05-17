@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de control</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <style>
+        body { 
+            background: #020617; 
+            color: #f8fafc; 
+            font-family: system-ui, -apple-system, sans-serif; 
+            padding: 20px; 
+            max-width: 800px; 
+            margin: auto; 
+        }
+        .panel { 
+            background: rgba(15, 23, 42, 0.7); 
+            border: 1px solid #1e293b; 
+            padding: 30px; 
+            border-radius: 20px; 
+            margin-bottom: 20px; 
+        }
+        h1, h2 { color: #fbbf24; margin-top: 0; }
+        button { 
+            padding: 12px 20px; 
+            font-weight: bold; 
+            border: none; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            color: #020617; 
+        }
+        .btn-accion { background: #fbbf24; margin-right: 10px; margin-bottom: 10px; }
+        .btn-accion:disabled { background: #475569; cursor: not-allowed; }
+        .btn-peligro { background: #ef4444; color: white; margin-right: 10px; }
+        .btn-gris { background: #334155; color: white; margin-top: 15px; }
+        .btn-liberar { background: #ef4444; color: white; padding: 6px 12px; border-radius: 6px; font-size: 0.9rem; }
+        
+        input[type="number"], input[type="file"] { 
+            background: #0f172a; 
+            color: white; 
+            border: 1px solid #1e293b; 
+            padding: 10px; 
+            border-radius: 10px; 
+        }
+        
+        ul { list-style-type: none; padding: 0; }
+        li { 
+            background: #0f172a; 
+            border-left: 5px solid #1e293b; 
+            padding: 15px; 
+            margin: 10px 0; 
+            border-radius: 10px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        #msg-espera { font-weight: bold; margin-bottom: 10px; display: block; color: #ef4444; }
+    </style>
+</head>
+<body>
+    
+    <div class="panel">
+        <h1>Carga de biblioteca (CSV)</h1>
+        <input type="file" id="input-csv" accept=".csv">
+    </div>
+
+    <div class="panel">
+        <h2>Control general</h2>
+        <div style="margin-bottom: 20px;">
+            <label>Número de pregunta: </label>
+            <input type="number" id="num-pregunta" value="1" min="1" style="width: 80px;">
+            <button class="btn-accion" id="btn-fijar-pregunta">Cargar a pantalla</button>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label>Segundos de límite: </label>
+            <input type="number" id="tiempo-limite" value="15" min="5" style="width: 80px;">
+        </div>
+
+        <div>
+            <span id="msg-espera">Esperando conexiones...</span>
+            <button class="btn-accion" id="btn-iniciar" disabled>Activar tiempo</button>
+            <button class="btn-peligro" id="btn-detener">Detener forzado</button>
+            <br>
+            <button class="btn-gris" id="btn-reiniciar-puntos">Restablecer contadores a cero</button>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Supervisión técnica</h2>
+        <p id="info-estado" style="color: #94a3b8; margin-bottom: 5px;">Estado: -- | Reloj: --</p>
+        <p id="solucion-correcta" style="color: #10b981; font-weight: bold; margin-bottom: 15px;"></p>
+        <ul id="lista-respuestas"></ul>
+    </div>
+
+    <script type="module" src="host.js"></script>
+</body>
+</html>
